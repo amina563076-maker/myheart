@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>my heart</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            color: #770000;
+        }
+        .hero-text {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(0,0,0,0.7);
+            opacity: 1;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sub-text {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            text-align: center;
+            font-size: 2rem;
+            text-shadow: 0 0 8px rgba(0,0,0,0.6);
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        canvas {
+        position: absolute;
+        left:0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,.2);
+        }
+    </style>
+  </head>
+  <body>
+        <div class="hero-text" id="hero-text"></div>
+        <div class="sub-text" id="sub-text"></div>
+        <canvas id="heart"></canvas>
+
+        <!--JavaScript-->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var text1 = 'Even this far away, my heart is with you';
+                var text2 = 'يا بعيده بالمسافه ياقريبه بالشعور';
+                var el1 = document.getElementById('hero-text');
+                var el2 = document.getElementById('sub-text');
+                el1.textContent = '';
+                el2.textContent = '';
+
+                var i = 0;
+                function typeFirst() {
+                    var t = setInterval(function () {
+                        el1.textContent += text1[i++];
+                        if (i === text1.length) {
+                            clearInterval(t);
+                            setTimeout(typeSecond, 300);
+                        }
+                    }, 80);
+                }
+
+                var j = 0;
+                function typeSecond() {
+                    el2.dir = 'rtl';
+                    var t2 = setInterval(function () {
+                        el2.textContent += text2[j++];
+                        if (j === text2.length) {
+                            clearInterval(t2);
+                        }
+                    }, 80);
+                }
+
+                typeFirst();
+            });
+        </script>
+        <script src="script.js"></script>
+  </body>
+</html>
